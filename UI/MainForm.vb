@@ -31,7 +31,13 @@ Public Class MainForm
                                           _input.Clear() : _output.Clear()
                                           _status.Text = "入力して「実行する」を押してください。"
                                       End Sub
-        toolbar.Controls.AddRange({runButton, sampleButton, copyButton, clearButton})
+        Dim ledgerButton As New Button With {.Text = "更新ついせき台帳", .Width = 140, .Height = 32}
+        AddHandler ledgerButton.Click, Sub(s, e)
+                                           Using ledgerForm As New SnapshotLedgerForm()
+                                               ledgerForm.ShowDialog(Me)
+                                           End Using
+                                       End Sub
+        toolbar.Controls.AddRange({runButton, sampleButton, copyButton, clearButton, ledgerButton})
         _status.Dock = DockStyle.Bottom : _status.Height = 28
         _status.Padding = New Padding(8, 4, 8, 0)
         _status.Text = "入力して「実行する」を押してください。外部送信は行いません。"
